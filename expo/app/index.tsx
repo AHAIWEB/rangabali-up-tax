@@ -13,6 +13,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { deleteMyStaffAccount, getMyStaffAccess, type GetMyStaffAccessOutput } from "@/lib/api.gen";
+import { StaffHome } from "@/components/staff-home";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
 import { signIn, signOut, useSession } from "@/lib/supabase-auth";
@@ -278,9 +279,7 @@ export default function StaffAccessScreen() {
 
               {isApproved ? (
                 <View className="gap-3">
-                  <Text className="text-muted-foreground">
-                    আপনার প্রবেশাধিকার যাচাই হয়েছে। নাগরিক, হোল্ডিং ও হিসাবের কাজ অনুমোদিত মডিউলে পাওয়া যাবে।
-                  </Text>
+                  <StaffHome />
                   {hasAdminTools ? (
                     <Link href="/approvals" asChild>
                       <Pressable
