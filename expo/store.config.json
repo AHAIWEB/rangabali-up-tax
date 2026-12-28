@@ -1,0 +1,34 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "RangabaliUP Tax",
+        "subtitle": "Union staff sign-in and record",
+        "description": "A focused tool for the staff of Rangabali Union.\n\nSign in with your staff account and the app checks your profile so you can get to your union service work. If your account cannot be loaded, you see a clear message in Bengali asking you to check your internet connection and try again. If no staff profile is found, the app tells you to have the account verified by an administrator.\n\nThe interface is in Bengali, so it feels familiar to the people who use it every day.\n\nPrivacy comes first. A built-in privacy policy screen explains what information this version collects, why it is used, where it is stored, who can see it, and how citizen and financial records are handled.\n\nThis app is intended for authorized union staff only.",
+        "keywords": [
+          "কর",
+          "ইউনিয়ন",
+          "রাঙ্গাবালী",
+          "কর্মী",
+          "প্রশাসন",
+          "বাংলা",
+          "হিসাব",
+          "সেবা",
+          "রেকর্ড",
+          "পরিষদ"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "RangabaliUP Tax",
+        "shortDescription": "Staff sign-in for Rangabali Union services, in Bengali with a clear privacy poli",
+        "fullDescription": "RangabaliUP Tax is a staff app for the Rangabali Union (রাঙ্গাবালী ইউনিয়ন). It gives authorized union workers a simple way to sign in and reach their service work.\n\nAfter sign-in, the app checks the staff profile linked to the account. If the account status cannot be loaded, a clear Bengali message asks the user to check the internet connection and try again, with a retry button. If no staff profile is found, the message explains that an administrator needs to verify the account.\n\nThe interface is written in Bengali, so everyday users can follow each step without confusion.\n\nPrivacy is explained inside the app. A dedicated policy screen describes what information this version collects, why it is needed, where it is kept, who is able to view it, and how citizen and financial records are treated. A back button returns users to the previous screen at any time.\n\nThe app is meant for authorized staff of the union. Citizens who need help should contact the union office directly.\n\nKey points:\n- Staff sign-in for union service work\n- Account status check with a retry option\n- Administrator verification message for unmatched profiles\n- Bengali language screens\n- In-app privacy policy"
+      }
+    }
+  }
+}
