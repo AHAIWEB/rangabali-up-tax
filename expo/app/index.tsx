@@ -12,7 +12,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { getMyStaffAccess, type GetMyStaffAccessOutput } from "@/lib/api.gen";
+import { deleteMyStaffAccount, getMyStaffAccess, type GetMyStaffAccessOutput } from "@/lib/api.gen";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
 import { signIn, signOut, useSession } from "@/lib/supabase-auth";
@@ -56,6 +56,7 @@ export default function StaffAccessScreen() {
   const [access, setAccess] = useState<Access | null>(null);
   const [accessLoading, setAccessLoading] = useState(false);
   const [accessError, setAccessError] = useState(false);
+  const [confirmingDeletion, setConfirmingDeletion] = useState(false);
 
   useEffect(() => {
     const userId = auth.session?.user.id;
@@ -66,6 +67,7 @@ export default function StaffAccessScreen() {
       return;
     }
     let active = true;
+    setAccess(null);
     setAccessLoading(true);
     setAccessError(false);
     getMyStaffAccess()
@@ -130,6 +132,23 @@ export default function StaffAccessScreen() {
       setFormError(safeAuthMessage(error));
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function deleteAccount() {
+    if (busy) return;
+    setBusy(true);
+    setFormError("");
+    try {
+      await deleteMyStaffAccount({ confirmation: "DELETE_MY_ACCOUNT" });
+      await signOut();
+      setAccess(null);
+      setConfirmationMessage("আপনার কর্মী অ্যাকাউন্ট মুছে ফেলা হয়েছে।");
+    } catch (error) {
+      setFormError(safeAuthMessage(error));
+    } finally {
+      setBusy(false);
+      setConfirmingDeletion(false);
     }
   }
 
@@ -257,10 +276,56 @@ export default function StaffAccessScreen() {
               </View>
 
               {isApproved ? (
-                <Text className="text-muted-foreground">
-                  আপনার প্রবেশাধিকার যাচাই হয়েছে। নাগরিক, হোল্ডিং ও হিসাবের কাজ অনুমোদিত মডিউলে পাওয়া যাবে।
-                </Text>
+                <View className="gap-3">
+                  <Text className="text-muted-foreground">
+                    আপনার প্রবেশাধিকার যাচাই হয়েছে। নাগরিক, হোল্ডিং ও হিসাবের কাজ অনুমোদিত মডিউলে পাওয়া যাবে।
+                  </Text>
+                  {roleNames.some((role) => role === "সুপার অ্যাডমিন" || role === "অ্যাডমিন") ? (
+                    <Link href="/approvals" asChild>
+                      <Pressable
+                        accessibilityRole="link"
+                        className="min-h-[52px] justify-center rounded-control bg-secondary px-4 active:opacity-80"
+                      >
+                        <Text className="font-semibold text-secondary-foreground">কর্মী আবেদন পর্যালোচনা</Text>
+                      </Pressable>
+                    </Link>
+                  ) : null}
+                </View>
               ) : null}
+
+              {confirmingDeletion ? (
+                <View className="gap-3 rounded-card bg-secondary p-4">
+                  <Text variant="subtitle">অ্যাকাউন্ট স্থায়ীভাবে মুছে ফেলবেন?</Text>
+                  <Text className="text-secondary-foreground">
+                    আপনার সাইন-ইন ও কর্মী প্রোফাইল মুছে যাবে। এই কাজ ফিরিয়ে আনা যাবে না।
+                  </Text>
+                  <Pressable
+                    accessibilityRole="button"
+                    disabled={busy}
+                    className="min-h-[52px] items-center justify-center rounded-control bg-destructive active:opacity-80"
+                    onPress={() => void deleteAccount()}
+                  >
+                    <Text className="font-semibold text-destructive-foreground">হ্যাঁ, স্থায়ীভাবে মুছুন</Text>
+                  </Pressable>
+                  <Pressable
+                    accessibilityRole="button"
+                    disabled={busy}
+                    className="min-h-[44px] items-center justify-center rounded-control active:bg-background"
+                    onPress={() => setConfirmingDeletion(false)}
+                  >
+                    <Text className="font-semibold text-secondary-foreground">বাতিল</Text>
+                  </Pressable>
+                </View>
+              ) : (
+                <Pressable
+                  accessibilityRole="button"
+                  disabled={busy}
+                  className="min-h-[44px] items-center justify-center rounded-control active:bg-secondary"
+                  onPress={() => setConfirmingDeletion(true)}
+                >
+                  <Text className="text-sm font-semibold text-destructive">অ্যাকাউন্ট স্থায়ীভাবে মুছুন</Text>
+                </Pressable>
+              )}
 
               <Pressable
                 accessibilityRole="button"

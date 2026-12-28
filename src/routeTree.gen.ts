@@ -11,6 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiPublicStaffRouteImport } from './routes/api/public/staff'
+import { Route as ApiPublicStaffAccountRouteImport } from './routes/api/public/staff-account'
+import { Route as ApiPublicStaffApprovalRouteImport } from './routes/api/public/staff-approval'
+import { Route as ApiPublicStaffApprovalsRouteImport } from './routes/api/public/staff-approvals'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +26,21 @@ const ApiPublicStaffRoute = ApiPublicStaffRouteImport.update({
   path: '/api/public/staff',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicStaffAccountRoute = ApiPublicStaffAccountRouteImport.update({
+  id: '/api/public/staff-account',
+  path: '/api/public/staff-account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicStaffApprovalRoute = ApiPublicStaffApprovalRouteImport.update({
+  id: '/api/public/staff-approval',
+  path: '/api/public/staff-approval',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicStaffApprovalsRoute = ApiPublicStaffApprovalsRouteImport.update({
+  id: '/api/public/staff-approvals',
+  path: '/api/public/staff-approvals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
@@ -32,30 +50,61 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/api/public/staff': typeof ApiPublicStaffRoute
+  '/api/public/staff-account': typeof ApiPublicStaffAccountRoute
+  '/api/public/staff-approval': typeof ApiPublicStaffApprovalRoute
+  '/api/public/staff-approvals': typeof ApiPublicStaffApprovalsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/api/public/staff': typeof ApiPublicStaffRoute
+  '/api/public/staff-account': typeof ApiPublicStaffAccountRoute
+  '/api/public/staff-approval': typeof ApiPublicStaffApprovalRoute
+  '/api/public/staff-approvals': typeof ApiPublicStaffApprovalsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/api/public/staff': typeof ApiPublicStaffRoute
+  '/api/public/staff-account': typeof ApiPublicStaffAccountRoute
+  '/api/public/staff-approval': typeof ApiPublicStaffApprovalRoute
+  '/api/public/staff-approvals': typeof ApiPublicStaffApprovalsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/public/staff' | '/api/public/version'
+  fullPaths:
+    | '/'
+    | '/api/public/staff'
+    | '/api/public/staff-account'
+    | '/api/public/staff-approval'
+    | '/api/public/staff-approvals'
+    | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/public/staff' | '/api/public/version'
-  id: '__root__' | '/' | '/api/public/staff' | '/api/public/version'
+  to:
+    | '/'
+    | '/api/public/staff'
+    | '/api/public/staff-account'
+    | '/api/public/staff-approval'
+    | '/api/public/staff-approvals'
+    | '/api/public/version'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/public/staff'
+    | '/api/public/staff-account'
+    | '/api/public/staff-approval'
+    | '/api/public/staff-approvals'
+    | '/api/public/version'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ApiPublicStaffRoute: typeof ApiPublicStaffRoute
+  ApiPublicStaffAccountRoute: typeof ApiPublicStaffAccountRoute
+  ApiPublicStaffApprovalRoute: typeof ApiPublicStaffApprovalRoute
+  ApiPublicStaffApprovalsRoute: typeof ApiPublicStaffApprovalsRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
@@ -75,6 +124,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicStaffRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/staff-account': {
+      id: '/api/public/staff-account'
+      path: '/api/public/staff-account'
+      fullPath: '/api/public/staff-account'
+      preLoaderRoute: typeof ApiPublicStaffAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/staff-approval': {
+      id: '/api/public/staff-approval'
+      path: '/api/public/staff-approval'
+      fullPath: '/api/public/staff-approval'
+      preLoaderRoute: typeof ApiPublicStaffApprovalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/staff-approvals': {
+      id: '/api/public/staff-approvals'
+      path: '/api/public/staff-approvals'
+      fullPath: '/api/public/staff-approvals'
+      preLoaderRoute: typeof ApiPublicStaffApprovalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
@@ -88,6 +158,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ApiPublicStaffRoute: ApiPublicStaffRoute,
+  ApiPublicStaffAccountRoute: ApiPublicStaffAccountRoute,
+  ApiPublicStaffApprovalRoute: ApiPublicStaffApprovalRoute,
+  ApiPublicStaffApprovalsRoute: ApiPublicStaffApprovalsRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
