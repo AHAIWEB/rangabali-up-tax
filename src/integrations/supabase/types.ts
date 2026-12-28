@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           approval_status: Database["public"]["Enums"]["account_approval_status"]
           created_at: string
+          email: string | null
           full_name: string | null
           id: string
           phone: string | null
@@ -27,6 +28,7 @@ export type Database = {
         Insert: {
           approval_status?: Database["public"]["Enums"]["account_approval_status"]
           created_at?: string
+          email?: string | null
           full_name?: string | null
           id: string
           phone?: string | null
@@ -35,6 +37,7 @@ export type Database = {
         Update: {
           approval_status?: Database["public"]["Enums"]["account_approval_status"]
           created_at?: string
+          email?: string | null
           full_name?: string | null
           id?: string
           phone?: string | null

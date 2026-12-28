@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
 import { apiError, apiHandlers, apiPatch } from "@/lib/api-route";
+import { canReviewStaffApplications } from "@/lib/staff-access";
 
 export const Route = createFileRoute("/api/public/staff-approval")({
   server: {
@@ -20,8 +21,9 @@ export const Route = createFileRoute("/api/public/staff-approval")({
             supabase.from("user_roles").select("role").eq("user_id", userId),
           ]);
           if (profileError || rolesError) throw apiError(500, "Approval access unavailable");
-          const mayReview = actorProfile?.approval_status === "approved" && roles.some(({ role }) => role === "super_admin" || role === "admin");
-          if (!mayReview) throw apiError(403, "Not allowed");
+          if (!canReviewStaffApplications(actorProfile?.approval_status ?? null, roles.map(({ role }) => role))) {
+            throw apiError(403, "Not allowed");
+          }
 
           const { data: updated, error } = await supabase
             .from("profiles")
@@ -32,7 +34,8 @@ export const Route = createFileRoute("/api/public/staff-approval")({
             .maybeSingle();
           if (error) throw error;
           if (!updated) throw apiError(404, "Pending application not found");
-          return { staffId: updated.id, approvalStatus: updated.approval_status };
+          if (updated.approval_status !== input.decision) throw apiError(500, "Application decision was not saved");
+          return { staffId: updated.id, approvalStatus: input.decision };
         },
       }),
     ),

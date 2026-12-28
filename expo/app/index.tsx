@@ -188,6 +188,7 @@ export default function StaffAccessScreen() {
       `${area.unionName}, ${area.upazila}${area.ward === null ? "" : ` · ${area.ward} নং ওয়ার্ড`}`,
     );
     const isApproved = status === "approved" && roleNames.length > 0;
+    const hasAdminTools = access?.roles.some((role) => role === "super_admin" || role === "admin") ?? false;
 
     return (
       <KeyboardAvoidingView
@@ -280,7 +281,7 @@ export default function StaffAccessScreen() {
                   <Text className="text-muted-foreground">
                     আপনার প্রবেশাধিকার যাচাই হয়েছে। নাগরিক, হোল্ডিং ও হিসাবের কাজ অনুমোদিত মডিউলে পাওয়া যাবে।
                   </Text>
-                  {roleNames.some((role) => role === "সুপার অ্যাডমিন" || role === "অ্যাডমিন") ? (
+                  {hasAdminTools ? (
                     <Link href="/approvals" asChild>
                       <Pressable
                         accessibilityRole="link"

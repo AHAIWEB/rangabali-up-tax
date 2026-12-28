@@ -15,7 +15,7 @@ export const Route = createFileRoute("/api/public/staff-account")({
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { error } = await supabaseAdmin.auth.admin.deleteUser(userId);
           if (error) throw apiError(500, "Account could not be deleted");
-          return { deleted: true };
+          return { deleted: true as const };
         },
       }),
     ),
