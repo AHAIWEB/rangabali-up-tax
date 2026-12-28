@@ -27,7 +27,10 @@
       "expo-font"
     ],
     "android": {
-      "package": "app.rangabaliup.tax"
+      "package": "app.rangabaliup.tax",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png"
+      }
     }
   }
 }
