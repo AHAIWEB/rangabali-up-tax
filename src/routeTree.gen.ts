@@ -10,15 +10,32 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicDashboardRouteImport } from './routes/api/public/dashboard'
+import { Route as ApiPublicHoldingsRouteImport } from './routes/api/public/holdings'
 import { Route as ApiPublicStaffRouteImport } from './routes/api/public/staff'
 import { Route as ApiPublicStaffAccountRouteImport } from './routes/api/public/staff-account'
 import { Route as ApiPublicStaffApprovalRouteImport } from './routes/api/public/staff-approval'
 import { Route as ApiPublicStaffApprovalsRouteImport } from './routes/api/public/staff-approvals'
+import { Route as ApiPublicTaxAssessmentsRouteImport } from './routes/api/public/tax-assessments'
+import { Route as ApiPublicTaxPaymentsRouteImport } from './routes/api/public/tax-payments'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicVotersRouteImport } from './routes/api/public/voters'
+import { Route as ApiPublicHoldingsIdRouteImport } from './routes/api/public/holdings.$id'
+import { Route as ApiPublicVotersIdRouteImport } from './routes/api/public/voters.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicDashboardRoute = ApiPublicDashboardRouteImport.update({
+  id: '/api/public/dashboard',
+  path: '/api/public/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHoldingsRoute = ApiPublicHoldingsRouteImport.update({
+  id: '/api/public/holdings',
+  path: '/api/public/holdings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicStaffRoute = ApiPublicStaffRouteImport.update({
@@ -41,71 +58,143 @@ const ApiPublicStaffApprovalsRoute = ApiPublicStaffApprovalsRouteImport.update({
   path: '/api/public/staff-approvals',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicTaxAssessmentsRoute = ApiPublicTaxAssessmentsRouteImport.update({
+  id: '/api/public/tax-assessments',
+  path: '/api/public/tax-assessments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTaxPaymentsRoute = ApiPublicTaxPaymentsRouteImport.update({
+  id: '/api/public/tax-payments',
+  path: '/api/public/tax-payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicVotersRoute = ApiPublicVotersRouteImport.update({
+  id: '/api/public/voters',
+  path: '/api/public/voters',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHoldingsIdRoute = ApiPublicHoldingsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicHoldingsRoute,
+} as any)
+const ApiPublicVotersIdRoute = ApiPublicVotersIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicVotersRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/dashboard': typeof ApiPublicDashboardRoute
+  '/api/public/holdings': typeof ApiPublicHoldingsRouteWithChildren
   '/api/public/staff': typeof ApiPublicStaffRoute
   '/api/public/staff-account': typeof ApiPublicStaffAccountRoute
   '/api/public/staff-approval': typeof ApiPublicStaffApprovalRoute
   '/api/public/staff-approvals': typeof ApiPublicStaffApprovalsRoute
+  '/api/public/tax-assessments': typeof ApiPublicTaxAssessmentsRoute
+  '/api/public/tax-payments': typeof ApiPublicTaxPaymentsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/voters': typeof ApiPublicVotersRouteWithChildren
+  '/api/public/holdings/$id': typeof ApiPublicHoldingsIdRoute
+  '/api/public/voters/$id': typeof ApiPublicVotersIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/dashboard': typeof ApiPublicDashboardRoute
+  '/api/public/holdings': typeof ApiPublicHoldingsRouteWithChildren
   '/api/public/staff': typeof ApiPublicStaffRoute
   '/api/public/staff-account': typeof ApiPublicStaffAccountRoute
   '/api/public/staff-approval': typeof ApiPublicStaffApprovalRoute
   '/api/public/staff-approvals': typeof ApiPublicStaffApprovalsRoute
+  '/api/public/tax-assessments': typeof ApiPublicTaxAssessmentsRoute
+  '/api/public/tax-payments': typeof ApiPublicTaxPaymentsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/voters': typeof ApiPublicVotersRouteWithChildren
+  '/api/public/holdings/$id': typeof ApiPublicHoldingsIdRoute
+  '/api/public/voters/$id': typeof ApiPublicVotersIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/dashboard': typeof ApiPublicDashboardRoute
+  '/api/public/holdings': typeof ApiPublicHoldingsRouteWithChildren
   '/api/public/staff': typeof ApiPublicStaffRoute
   '/api/public/staff-account': typeof ApiPublicStaffAccountRoute
   '/api/public/staff-approval': typeof ApiPublicStaffApprovalRoute
   '/api/public/staff-approvals': typeof ApiPublicStaffApprovalsRoute
+  '/api/public/tax-assessments': typeof ApiPublicTaxAssessmentsRoute
+  '/api/public/tax-payments': typeof ApiPublicTaxPaymentsRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/voters': typeof ApiPublicVotersRouteWithChildren
+  '/api/public/holdings/$id': typeof ApiPublicHoldingsIdRoute
+  '/api/public/voters/$id': typeof ApiPublicVotersIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/api/public/dashboard'
+    | '/api/public/holdings'
     | '/api/public/staff'
     | '/api/public/staff-account'
     | '/api/public/staff-approval'
     | '/api/public/staff-approvals'
+    | '/api/public/tax-assessments'
+    | '/api/public/tax-payments'
     | '/api/public/version'
+    | '/api/public/voters'
+    | '/api/public/holdings/$id'
+    | '/api/public/voters/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/api/public/dashboard'
+    | '/api/public/holdings'
     | '/api/public/staff'
     | '/api/public/staff-account'
     | '/api/public/staff-approval'
     | '/api/public/staff-approvals'
+    | '/api/public/tax-assessments'
+    | '/api/public/tax-payments'
     | '/api/public/version'
+    | '/api/public/voters'
+    | '/api/public/holdings/$id'
+    | '/api/public/voters/$id'
   id:
     | '__root__'
     | '/'
+    | '/api/public/dashboard'
+    | '/api/public/holdings'
     | '/api/public/staff'
     | '/api/public/staff-account'
     | '/api/public/staff-approval'
     | '/api/public/staff-approvals'
+    | '/api/public/tax-assessments'
+    | '/api/public/tax-payments'
     | '/api/public/version'
+    | '/api/public/voters'
+    | '/api/public/holdings/$id'
+    | '/api/public/voters/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicDashboardRoute: typeof ApiPublicDashboardRoute
+  ApiPublicHoldingsRoute: typeof ApiPublicHoldingsRouteWithChildren
   ApiPublicStaffRoute: typeof ApiPublicStaffRoute
   ApiPublicStaffAccountRoute: typeof ApiPublicStaffAccountRoute
   ApiPublicStaffApprovalRoute: typeof ApiPublicStaffApprovalRoute
   ApiPublicStaffApprovalsRoute: typeof ApiPublicStaffApprovalsRoute
+  ApiPublicTaxAssessmentsRoute: typeof ApiPublicTaxAssessmentsRoute
+  ApiPublicTaxPaymentsRoute: typeof ApiPublicTaxPaymentsRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicVotersRoute: typeof ApiPublicVotersRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -115,6 +204,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/dashboard': {
+      id: '/api/public/dashboard'
+      path: '/api/public/dashboard'
+      fullPath: '/api/public/dashboard'
+      preLoaderRoute: typeof ApiPublicDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/holdings': {
+      id: '/api/public/holdings'
+      path: '/api/public/holdings'
+      fullPath: '/api/public/holdings'
+      preLoaderRoute: typeof ApiPublicHoldingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/staff': {
@@ -145,6 +248,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicStaffApprovalsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/tax-assessments': {
+      id: '/api/public/tax-assessments'
+      path: '/api/public/tax-assessments'
+      fullPath: '/api/public/tax-assessments'
+      preLoaderRoute: typeof ApiPublicTaxAssessmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/tax-payments': {
+      id: '/api/public/tax-payments'
+      path: '/api/public/tax-payments'
+      fullPath: '/api/public/tax-payments'
+      preLoaderRoute: typeof ApiPublicTaxPaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
@@ -152,16 +269,65 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/voters': {
+      id: '/api/public/voters'
+      path: '/api/public/voters'
+      fullPath: '/api/public/voters'
+      preLoaderRoute: typeof ApiPublicVotersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/holdings/$id': {
+      id: '/api/public/holdings/$id'
+      path: '/$id'
+      fullPath: '/api/public/holdings/$id'
+      preLoaderRoute: typeof ApiPublicHoldingsIdRouteImport
+      parentRoute: typeof ApiPublicHoldingsRoute
+    }
+    '/api/public/voters/$id': {
+      id: '/api/public/voters/$id'
+      path: '/$id'
+      fullPath: '/api/public/voters/$id'
+      preLoaderRoute: typeof ApiPublicVotersIdRouteImport
+      parentRoute: typeof ApiPublicVotersRoute
+    }
   }
 }
 
+interface ApiPublicHoldingsRouteChildren {
+  ApiPublicHoldingsIdRoute: typeof ApiPublicHoldingsIdRoute
+}
+
+const ApiPublicHoldingsRouteChildren: ApiPublicHoldingsRouteChildren = {
+  ApiPublicHoldingsIdRoute: ApiPublicHoldingsIdRoute,
+}
+
+const ApiPublicHoldingsRouteWithChildren =
+  ApiPublicHoldingsRoute._addFileChildren(ApiPublicHoldingsRouteChildren)
+
+interface ApiPublicVotersRouteChildren {
+  ApiPublicVotersIdRoute: typeof ApiPublicVotersIdRoute
+}
+
+const ApiPublicVotersRouteChildren: ApiPublicVotersRouteChildren = {
+  ApiPublicVotersIdRoute: ApiPublicVotersIdRoute,
+}
+
+const ApiPublicVotersRouteWithChildren = ApiPublicVotersRoute._addFileChildren(
+  ApiPublicVotersRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicDashboardRoute: ApiPublicDashboardRoute,
+  ApiPublicHoldingsRoute: ApiPublicHoldingsRouteWithChildren,
   ApiPublicStaffRoute: ApiPublicStaffRoute,
   ApiPublicStaffAccountRoute: ApiPublicStaffAccountRoute,
   ApiPublicStaffApprovalRoute: ApiPublicStaffApprovalRoute,
   ApiPublicStaffApprovalsRoute: ApiPublicStaffApprovalsRoute,
+  ApiPublicTaxAssessmentsRoute: ApiPublicTaxAssessmentsRoute,
+  ApiPublicTaxPaymentsRoute: ApiPublicTaxPaymentsRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicVotersRoute: ApiPublicVotersRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

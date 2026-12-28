@@ -14,6 +14,112 @@ export type Database = {
   }
   public: {
     Tables: {
+      audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          changed_at: string
+          id: number
+          record: Json | null
+          record_id: string
+          table_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          changed_at?: string
+          id?: never
+          record?: Json | null
+          record_id: string
+          table_name: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          changed_at?: string
+          id?: never
+          record?: Json | null
+          record_id?: string
+          table_name?: string
+        }
+        Relationships: []
+      }
+      holdings: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          current_address: string | null
+          guardian_name: string
+          holding_no: string
+          house_type: string
+          id: string
+          identity_no: string | null
+          mobile: string | null
+          mother_name: string | null
+          occupation: string | null
+          road_area: string | null
+          taxpayer_name: string
+          updated_at: string
+          usage_type: string
+          version: number
+          village: string | null
+          voter_id: string | null
+          ward: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          current_address?: string | null
+          guardian_name: string
+          holding_no: string
+          house_type: string
+          id?: string
+          identity_no?: string | null
+          mobile?: string | null
+          mother_name?: string | null
+          occupation?: string | null
+          road_area?: string | null
+          taxpayer_name: string
+          updated_at?: string
+          usage_type: string
+          version?: number
+          village?: string | null
+          voter_id?: string | null
+          ward: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          current_address?: string | null
+          guardian_name?: string
+          holding_no?: string
+          house_type?: string
+          id?: string
+          identity_no?: string | null
+          mobile?: string | null
+          mother_name?: string | null
+          occupation?: string | null
+          road_area?: string | null
+          taxpayer_name?: string
+          updated_at?: string
+          usage_type?: string
+          version?: number
+          village?: string | null
+          voter_id?: string | null
+          ward?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "holdings_voter_id_fkey"
+            columns: ["voter_id"]
+            isOneToOne: false
+            referencedRelation: "voters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           approval_status: Database["public"]["Enums"]["account_approval_status"]
@@ -44,6 +150,106 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      tax_assessments: {
+        Row: {
+          assessed_tax: number
+          created_at: string
+          created_by: string | null
+          discount: number
+          fiscal_year: string
+          holding_id: string
+          id: string
+          previous_due: number
+          updated_at: string
+          ward: number
+        }
+        ComputedFields: never
+        Insert: {
+          assessed_tax: number
+          created_at?: string
+          created_by?: string | null
+          discount?: number
+          fiscal_year: string
+          holding_id: string
+          id?: string
+          previous_due?: number
+          updated_at?: string
+          ward: number
+        }
+        Update: {
+          assessed_tax?: number
+          created_at?: string
+          created_by?: string | null
+          discount?: number
+          fiscal_year?: string
+          holding_id?: string
+          id?: string
+          previous_due?: number
+          updated_at?: string
+          ward?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tax_assessments_holding_id_fkey"
+            columns: ["holding_id"]
+            isOneToOne: false
+            referencedRelation: "holdings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tax_payments: {
+        Row: {
+          amount: number
+          assessment_id: string
+          collected_by: string | null
+          created_at: string
+          id: string
+          method: string
+          paid_on: string
+          receipt_no: string
+          ward: number
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          assessment_id: string
+          collected_by?: string | null
+          created_at?: string
+          id?: string
+          method?: string
+          paid_on?: string
+          receipt_no: string
+          ward: number
+        }
+        Update: {
+          amount?: number
+          assessment_id?: string
+          collected_by?: string | null
+          created_at?: string
+          id?: string
+          method?: string
+          paid_on?: string
+          receipt_no?: string
+          ward?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tax_payments_assessment_id_fkey"
+            columns: ["assessment_id"]
+            isOneToOne: false
+            referencedRelation: "tax_assessment_balances"
+            referencedColumns: ["assessment_id"]
+          },
+          {
+            foreignKeyName: "tax_payments_assessment_id_fkey"
+            columns: ["assessment_id"]
+            isOneToOne: false
+            referencedRelation: "tax_assessments"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_area_assignments: {
         Row: {
@@ -98,12 +304,143 @@ export type Database = {
         }
         Relationships: []
       }
+      voters: {
+        Row: {
+          address: string | null
+          area_code: string
+          birth_date: string | null
+          created_at: string
+          district: string
+          father_name: string | null
+          gender: string | null
+          id: string
+          mother_name: string | null
+          name: string
+          post_office: string | null
+          postcode: string | null
+          serial_no: number | null
+          union_name: string
+          upazila: string
+          updated_at: string
+          village: string | null
+          voter_no: string
+          ward: number
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          area_code: string
+          birth_date?: string | null
+          created_at?: string
+          district?: string
+          father_name?: string | null
+          gender?: string | null
+          id?: string
+          mother_name?: string | null
+          name: string
+          post_office?: string | null
+          postcode?: string | null
+          serial_no?: number | null
+          union_name?: string
+          upazila?: string
+          updated_at?: string
+          village?: string | null
+          voter_no: string
+          ward: number
+        }
+        Update: {
+          address?: string | null
+          area_code?: string
+          birth_date?: string | null
+          created_at?: string
+          district?: string
+          father_name?: string | null
+          gender?: string | null
+          id?: string
+          mother_name?: string | null
+          name?: string
+          post_office?: string | null
+          postcode?: string | null
+          serial_no?: number | null
+          union_name?: string
+          upazila?: string
+          updated_at?: string
+          village?: string | null
+          voter_no?: string
+          ward?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
-      [_ in never]: never
+      tax_assessment_balances: {
+        Row: {
+          assessed_tax: number | null
+          assessment_id: string | null
+          created_at: string | null
+          discount: number | null
+          due: number | null
+          fiscal_year: string | null
+          holding_id: string | null
+          paid: number | null
+          payable: number | null
+          previous_due: number | null
+          ward: number | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "tax_assessments_holding_id_fkey"
+            columns: ["holding_id"]
+            isOneToOne: false
+            referencedRelation: "holdings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
-      [_ in never]: never
+      search_holdings: {
+        Args: { _limit: number; _offset: number; _q: string; _ward: number }
+        Returns: {
+          guardian_name: string
+          holding_no: string
+          id: string
+          mobile: string
+          taxpayer_name: string
+          total_due: number
+          village: string
+          ward: number
+        }[]
+      }
+      search_voters: {
+        Args: { _limit: number; _offset: number; _q: string; _ward: number }
+        Returns: {
+          area_code: string
+          birth_date: string
+          father_name: string
+          gender: string
+          holding_id: string
+          holding_no: string
+          id: string
+          mother_name: string
+          name: string
+          serial_no: number
+          village: string
+          voter_no: string
+          ward: number
+        }[]
+      }
+      tax_dashboard_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          collected_today: number
+          collected_total: number
+          holding_count: number
+          total_due: number
+          voter_count: number
+        }[]
+      }
     }
     Enums: {
       account_approval_status:

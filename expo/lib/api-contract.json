@@ -3,6 +3,297 @@
   "unknownEnumValue": "__unknown__",
   "operations": [
     {
+      "name": "createHolding",
+      "method": "POST",
+      "path": "/api/public/holdings",
+      "file": "src/routes/api/public/holdings.ts",
+      "summary": "Add a holding, optionally linked to a voter. The holding number is unique within its ward.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "holdingNo": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "ward": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "voterId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "taxpayerName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "guardianName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "motherName": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "identityNo": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "mobile": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "occupation": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "village": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "roadArea": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "currentAddress": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "houseType": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "usageType": {
+            "type": "string",
+            "enum": [
+              "residential",
+              "commercial",
+              "agricultural",
+              "industrial",
+              "religious",
+              "educational",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "holdingNo",
+          "ward",
+          "taxpayerName",
+          "guardianName",
+          "houseType",
+          "usageType"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "holdingNo": {
+            "type": "string"
+          },
+          "ward": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "voterId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "taxpayerName": {
+            "type": "string"
+          },
+          "guardianName": {
+            "type": "string"
+          },
+          "motherName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "identityNo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mobile": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "occupation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "village": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "roadArea": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "currentAddress": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "houseType": {
+            "type": "string"
+          },
+          "usageType": {
+            "type": "string",
+            "enum": [
+              "residential",
+              "commercial",
+              "agricultural",
+              "industrial",
+              "religious",
+              "educational",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "holdingNo",
+          "ward",
+          "voterId",
+          "taxpayerName",
+          "guardianName",
+          "motherName",
+          "identityNo",
+          "mobile",
+          "occupation",
+          "village",
+          "roadArea",
+          "currentAddress",
+          "houseType",
+          "usageType"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "createTaxAssessment",
+      "method": "POST",
+      "path": "/api/public/tax-assessments",
+      "file": "src/routes/api/public/tax-assessments.ts",
+      "summary": "Set a holding's tax for one fiscal year. Each holding has one assessment per fiscal year.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "holdingId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "fiscalYear": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{4}$"
+          },
+          "assessedTax": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99999999
+          },
+          "previousDue": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99999999
+          },
+          "discount": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99999999
+          }
+        },
+        "required": [
+          "holdingId",
+          "fiscalYear",
+          "assessedTax"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "fiscalYear": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{4}$"
+          },
+          "assessedTax": {
+            "type": "number"
+          },
+          "previousDue": {
+            "type": "number"
+          },
+          "discount": {
+            "type": "number"
+          },
+          "payable": {
+            "type": "number"
+          },
+          "paid": {
+            "type": "number"
+          },
+          "due": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "fiscalYear",
+          "assessedTax",
+          "previousDue",
+          "discount",
+          "payable",
+          "paid",
+          "due"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "deleteMyStaffAccount",
       "method": "POST",
       "path": "/api/public/staff-account",
@@ -33,6 +324,284 @@
         },
         "required": [
           "deleted"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getDashboardSummary",
+      "method": "GET",
+      "path": "/api/public/dashboard",
+      "file": "src/routes/api/public/dashboard.ts",
+      "summary": "Totals for the wards the signed-in staff member may see.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "voterCount": {
+            "type": "number"
+          },
+          "holdingCount": {
+            "type": "number"
+          },
+          "totalDue": {
+            "type": "number"
+          },
+          "collectedToday": {
+            "type": "number"
+          },
+          "collectedTotal": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "voterCount",
+          "holdingCount",
+          "totalDue",
+          "collectedToday",
+          "collectedTotal"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getHolding",
+      "method": "GET",
+      "path": "/api/public/holdings/$id",
+      "file": "src/routes/api/public/holdings.$id.ts",
+      "summary": "Read one holding with its yearly tax assessments, balances and receipts.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "holding": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "holdingNo": {
+                "type": "string"
+              },
+              "ward": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9
+              },
+              "voterId": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "taxpayerName": {
+                "type": "string"
+              },
+              "guardianName": {
+                "type": "string"
+              },
+              "motherName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "identityNo": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "mobile": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "occupation": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "village": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "roadArea": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "currentAddress": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "houseType": {
+                "type": "string"
+              },
+              "usageType": {
+                "type": "string",
+                "enum": [
+                  "residential",
+                  "commercial",
+                  "agricultural",
+                  "industrial",
+                  "religious",
+                  "educational",
+                  "other"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "holdingNo",
+              "ward",
+              "voterId",
+              "taxpayerName",
+              "guardianName",
+              "motherName",
+              "identityNo",
+              "mobile",
+              "occupation",
+              "village",
+              "roadArea",
+              "currentAddress",
+              "houseType",
+              "usageType"
+            ],
+            "additionalProperties": false
+          },
+          "assessments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "fiscalYear": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{4}$"
+                },
+                "assessedTax": {
+                  "type": "number"
+                },
+                "previousDue": {
+                  "type": "number"
+                },
+                "discount": {
+                  "type": "number"
+                },
+                "payable": {
+                  "type": "number"
+                },
+                "paid": {
+                  "type": "number"
+                },
+                "due": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "fiscalYear",
+                "assessedTax",
+                "previousDue",
+                "discount",
+                "payable",
+                "paid",
+                "due"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "assessmentId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "amount": {
+                  "type": "number"
+                },
+                "paidOn": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "cash",
+                    "bank",
+                    "mobile_banking"
+                  ]
+                },
+                "receiptNo": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "assessmentId",
+                "amount",
+                "paidOn",
+                "method",
+                "receiptNo"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "totalDue": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "holding",
+          "assessments",
+          "payments",
+          "totalDue"
         ],
         "additionalProperties": false
       }
@@ -141,6 +710,151 @@
       }
     },
     {
+      "name": "getVoter",
+      "method": "GET",
+      "path": "/api/public/voters/$id",
+      "file": "src/routes/api/public/voters.$id.ts",
+      "summary": "Read one voter with the holdings linked to them.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "voterNo": {
+            "type": "string"
+          },
+          "serialNo": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "fatherName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "motherName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "birthDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gender": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ward": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "areaCode": {
+            "type": "string"
+          },
+          "village": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "postOffice": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "postcode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "holdings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "holdingNo": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "holdingNo"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "voterNo",
+          "serialNo",
+          "name",
+          "fatherName",
+          "motherName",
+          "birthDate",
+          "gender",
+          "address",
+          "ward",
+          "areaCode",
+          "village",
+          "postOffice",
+          "postcode",
+          "holdings"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listPendingStaffApprovals",
       "method": "GET",
       "path": "/api/public/staff-approvals",
@@ -210,6 +924,89 @@
       }
     },
     {
+      "name": "recordTaxPayment",
+      "method": "POST",
+      "path": "/api/public/tax-payments",
+      "file": "src/routes/api/public/tax-payments.ts",
+      "summary": "Record a tax payment and issue its receipt number. A payment can never exceed the remaining due.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "assessmentId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "amount": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 99999999
+          },
+          "paidOn": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "bank",
+              "mobile_banking"
+            ]
+          }
+        },
+        "required": [
+          "assessmentId",
+          "amount"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "assessmentId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "paidOn": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "bank",
+              "mobile_banking"
+            ]
+          },
+          "receiptNo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "assessmentId",
+          "amount",
+          "paidOn",
+          "method",
+          "receiptNo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "reviewStaffApplication",
       "method": "PATCH",
       "path": "/api/public/staff-approval",
@@ -261,6 +1058,251 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "name": "searchHoldings",
+      "method": "GET",
+      "path": "/api/public/holdings",
+      "file": "src/routes/api/public/holdings.ts",
+      "summary": "Search holdings by holding number, taxpayer name, identity number or mobile.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "ward": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "holdings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "holdingNo": {
+                  "type": "string"
+                },
+                "ward": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9
+                },
+                "taxpayerName": {
+                  "type": "string"
+                },
+                "guardianName": {
+                  "type": "string"
+                },
+                "village": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "mobile": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "totalDue": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "holdingNo",
+                "ward",
+                "taxpayerName",
+                "guardianName",
+                "village",
+                "mobile",
+                "totalDue"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextOffset": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "holdings",
+          "nextOffset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "searchVoters",
+      "method": "GET",
+      "path": "/api/public/voters",
+      "file": "src/routes/api/public/voters.ts",
+      "summary": "Search voters by name, parent name, village or voter number, optionally within one ward.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "ward": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "voters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "voterNo": {
+                  "type": "string"
+                },
+                "serialNo": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "fatherName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "motherName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "birthDate": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "gender": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "ward": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9
+                },
+                "areaCode": {
+                  "type": "string"
+                },
+                "village": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "holdingId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "holdingNo": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "voterNo",
+                "serialNo",
+                "name",
+                "fatherName",
+                "motherName",
+                "birthDate",
+                "gender",
+                "ward",
+                "areaCode",
+                "village",
+                "holdingId",
+                "holdingNo"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextOffset": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "voters",
+          "nextOffset"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "sources": {
@@ -268,12 +1310,21 @@
     "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-schemas/records.ts": "sha256:dabcca31e28c3cf2527f7d413ae0e25595270e0e253ad2f1497897acf2168da4",
     "src/lib/staff-access.ts": "sha256:d921b8243bfd059236b9fb959ca6618d14b652805103cf746860a74d8a06b36c",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/lib/tax.ts": "sha256:b528b33458caedaa8c8e1174acb0e8424bd5265ee8b61ef3c3fe22d4f28e1dbc",
+    "src/routes/api/public/dashboard.ts": "sha256:24f4e9a7f1044a7d6f974fba4378d9c84f9199b7dea8ad87d733e6f83ea8b7a5",
+    "src/routes/api/public/holdings.$id.ts": "sha256:6f999c1c93d18f4dd2ad4832ca85d154af0b6069c7a3ea32c6702fb4fd122dc3",
+    "src/routes/api/public/holdings.ts": "sha256:0fd8a51141b2804b4e962c33638027af82d22631b4d33eecf9112a9405ee064a",
     "src/routes/api/public/staff-account.ts": "sha256:5395da8062730e90f9849625387eee5fa22c374d02330b7f75cbb32decc1ec1c",
     "src/routes/api/public/staff-approval.ts": "sha256:dde86bac9a8f4c73441adc7b27b2e16034c1a66b38aceb63fedcb61f9aeba5b5",
     "src/routes/api/public/staff-approvals.ts": "sha256:30c215a5c0ea5e3a516afe634cc4f79c3ad9b389f1abf0aeb70465c0a845cb76",
     "src/routes/api/public/staff.ts": "sha256:703a41cd673b6ad94beccca2d5ed83dc360fc60eecf008549f045a0cfd17e9b1",
-    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
+    "src/routes/api/public/tax-assessments.ts": "sha256:5caa3f9ba6b847de3ec53ec081e3fac95b1b66d2771280cffb3a3b02df69a295",
+    "src/routes/api/public/tax-payments.ts": "sha256:6af9080dd496e9a46ee51f9829c2415045b1ddef12610de57c6d9e5feb7d07d9",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
+    "src/routes/api/public/voters.$id.ts": "sha256:4c4e4fca45546ef1d9279b25a587462643fab52b9b8d9a3a77cf3cfaef78d9d2",
+    "src/routes/api/public/voters.ts": "sha256:94c56a28b81c8576c9015cad7b0a62e109ef1695e2afee33dd81196fcd6fe7ae"
   }
 }
