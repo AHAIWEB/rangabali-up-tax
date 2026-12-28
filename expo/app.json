@@ -1,17 +1,17 @@
 {
   "expo": {
-    "name": "Untitled",
-    "slug": "p6c084e746d34434791bc32554d8e925d",
+    "name": "RangabaliUP Tax",
+    "slug": "rangabaliup-tax",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "scheme": "p6c084e746d34434791bc32554d8e925d",
+    "scheme": "rangabaliup-tax",
     "platforms": ["ios", "android", "web"],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
-      "bundleIdentifier": "app.p6c084e746d34434791bc32554d8e925d"
+      "bundleIdentifier": "app.rangabaliup.tax"
     },
     "web": {
       "bundler": "metro",
@@ -27,7 +27,7 @@
       "expo-font"
     ],
     "android": {
-      "package": "app.p6c084e746d34434791bc32554d8e925d"
+      "package": "app.rangabaliup.tax"
     }
   }
 }
