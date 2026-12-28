@@ -29,6 +29,13 @@
       "when": 1798470549356,
       "tag": "0003_harden_staff_access_helpers",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798472395769,
+      "tag": "0004_move_staff_access_helpers_private",
+      "breakpoints": true
     }
   ]
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { SymbolView } from "expo-symbols";
 import * as Linking from "expo-linking";
+import { Link } from "expo-router";
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -393,6 +394,14 @@ export default function StaffAccessScreen() {
           <Text className="text-center text-sm text-muted-foreground">
             নাগরিক, ভোটার, হোল্ডিং ও আর্থিক তথ্য কেবল অনুমোদিত কর্মীর জন্য।
           </Text>
+          <Link href="/privacy" asChild>
+            <Pressable
+              accessibilityRole="link"
+              className="mt-3 min-h-[44px] items-center justify-center rounded-control active:bg-secondary"
+            >
+              <Text className="font-medium text-primary">গোপনীয়তা নীতি</Text>
+            </Pressable>
+          </Link>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
