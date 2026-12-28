@@ -24,7 +24,15 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "NID, ভোটার স্লিপ বা জন্মনিবন্ধনের ছবি তুলে ভোটার তালিকার সঙ্গে মেলাতে ক্যামেরা ব্যবহার হয়।",
+          "photosPermission": "গ্যালারি থেকে NID বা সনদের ছবি বেছে ভোটার তালিকার সঙ্গে মেলাতে ছবি ব্যবহার হয়।",
+          "microphonePermission": false
+        }
+      ]
     ],
     "android": {
       "package": "app.rangabaliup.tax",

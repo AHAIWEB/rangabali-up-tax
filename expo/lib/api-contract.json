@@ -3,6 +3,251 @@
   "unknownEnumValue": "__unknown__",
   "operations": [
     {
+      "name": "confirmVoterIdentity",
+      "method": "PATCH",
+      "path": "/api/public/identity-scan",
+      "file": "src/routes/api/public/identity-scan.ts",
+      "summary": "After staff check a scanned card against a voter, save the NID number and English name on that voter.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "voterId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "nidNo": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 20
+          },
+          "nameEn": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "voterId",
+          "nidNo"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "voterId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "nidNo": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "voterId",
+          "nidNo",
+          "nameEn"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "createBeneficiary",
+      "method": "POST",
+      "path": "/api/public/beneficiaries",
+      "file": "src/routes/api/public/beneficiaries.ts",
+      "summary": "Add one beneficiary. The same NID cannot be on one programme's list twice.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "guardianName": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nidNo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 30
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mobile": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 20
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ward": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "village": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cardNo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "program": {
+            "type": "string",
+            "enum": [
+              "old_age",
+              "widow",
+              "disability",
+              "family_card",
+              "tcb"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "ward",
+          "program"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "program": {
+            "type": "string",
+            "enum": [
+              "old_age",
+              "widow",
+              "disability",
+              "family_card",
+              "tcb"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "guardianName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nidNo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mobile": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ward": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "village": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cardNo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "program",
+          "name",
+          "guardianName",
+          "nidNo",
+          "mobile",
+          "ward",
+          "village",
+          "cardNo",
+          "notes",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "createHolding",
       "method": "POST",
       "path": "/api/public/holdings",
@@ -294,6 +539,43 @@
       }
     },
     {
+      "name": "deleteBeneficiary",
+      "method": "DELETE",
+      "path": "/api/public/beneficiaries/$id",
+      "file": "src/routes/api/public/beneficiaries.$id.ts",
+      "summary": "Remove a beneficiary. Only Super Admins and Admins may delete; the removed record stays in the change history.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "deleteMyStaffAccount",
       "method": "POST",
       "path": "/api/public/staff-account",
@@ -324,6 +606,109 @@
         },
         "required": [
           "deleted"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getBeneficiary",
+      "method": "GET",
+      "path": "/api/public/beneficiaries/$id",
+      "file": "src/routes/api/public/beneficiaries.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "program": {
+            "type": "string",
+            "enum": [
+              "old_age",
+              "widow",
+              "disability",
+              "family_card",
+              "tcb"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "guardianName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nidNo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mobile": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ward": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "village": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cardNo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "program",
+          "name",
+          "guardianName",
+          "nidNo",
+          "mobile",
+          "ward",
+          "village",
+          "cardNo",
+          "notes",
+          "version"
         ],
         "additionalProperties": false
       }
@@ -812,6 +1197,18 @@
               "null"
             ]
           },
+          "nidNo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nameEn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "holdings": {
             "type": "array",
             "items": {
@@ -850,6 +1247,252 @@
           "postOffice",
           "postcode",
           "holdings"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listBeneficiaries",
+      "method": "GET",
+      "path": "/api/public/beneficiaries",
+      "file": "src/routes/api/public/beneficiaries.ts",
+      "summary": "Search one programme's beneficiaries by name, guardian, NID, mobile or card number.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "program": {
+            "type": "string",
+            "enum": [
+              "old_age",
+              "widow",
+              "disability",
+              "family_card",
+              "tcb"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "ward": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "program"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "beneficiaries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "program": {
+                  "type": "string",
+                  "enum": [
+                    "old_age",
+                    "widow",
+                    "disability",
+                    "family_card",
+                    "tcb"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "guardianName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "nidNo": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "mobile": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "ward": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9
+                },
+                "village": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "cardNo": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "notes": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "version": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "program",
+                "name",
+                "guardianName",
+                "nidNo",
+                "mobile",
+                "ward",
+                "village",
+                "cardNo",
+                "notes",
+                "version"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextOffset": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "beneficiaries",
+          "nextOffset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listImports",
+      "method": "GET",
+      "path": "/api/public/imports",
+      "file": "src/routes/api/public/imports.ts",
+      "summary": "Uploads the caller made, and for admins every upload, newest first.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "pending",
+              "approved",
+              "rejected"
+            ]
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "imports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "program": {
+                  "type": "string",
+                  "enum": [
+                    "old_age",
+                    "widow",
+                    "disability",
+                    "family_card",
+                    "tcb"
+                  ]
+                },
+                "fileName": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "draft",
+                    "pending",
+                    "approved",
+                    "rejected"
+                  ]
+                },
+                "totalRows": {
+                  "type": "number"
+                },
+                "validRows": {
+                  "type": "number"
+                },
+                "duplicateRows": {
+                  "type": "number"
+                },
+                "invalidRows": {
+                  "type": "number"
+                },
+                "insertedRows": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              },
+              "required": [
+                "id",
+                "program",
+                "fileName",
+                "status",
+                "totalRows",
+                "validRows",
+                "duplicateRows",
+                "invalidRows",
+                "insertedRows",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "imports"
         ],
         "additionalProperties": false
       }
@@ -919,6 +1562,133 @@
         },
         "required": [
           "applications"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "previewImport",
+      "method": "POST",
+      "path": "/api/public/imports",
+      "file": "src/routes/api/public/imports.ts",
+      "summary": "Read an uploaded Excel, CSV or JSON sheet and return its columns with a suggested mapping. Nothing is added to the list yet.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "program": {
+            "type": "string",
+            "enum": [
+              "old_age",
+              "widow",
+              "disability",
+              "family_card",
+              "tcb"
+            ]
+          },
+          "fileName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "fileBase64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000000
+          },
+          "defaultWard": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          }
+        },
+        "required": [
+          "program",
+          "fileName",
+          "fileBase64"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "batchId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "headers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sampleRows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "suggestedMapping": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "guardianName": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "nidNo": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "mobile": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "ward": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "village": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "cardNo": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "notes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "additionalProperties": false
+          },
+          "totalRows": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "batchId",
+          "headers",
+          "sampleRows",
+          "suggestedMapping",
+          "totalRows"
         ],
         "additionalProperties": false
       }
@@ -1007,6 +1777,57 @@
       }
     },
     {
+      "name": "reviewImport",
+      "method": "POST",
+      "path": "/api/public/imports/$id",
+      "file": "src/routes/api/public/imports.$id.ts",
+      "summary": "A Super Admin or Admin approves an upload, which adds its checked rows to the list, or rejects it.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "rejected"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "decision"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "rejected"
+            ]
+          },
+          "insertedRows": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "status",
+          "insertedRows"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "reviewStaffApplication",
       "method": "PATCH",
       "path": "/api/public/staff-approval",
@@ -1055,6 +1876,171 @@
         "required": [
           "staffId",
           "approvalStatus"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "scanIdentityCard",
+      "method": "POST",
+      "path": "/api/public/identity-scan",
+      "file": "src/routes/api/public/identity-scan.ts",
+      "summary": "Read an NID, voter slip or birth registration photo and list the voters that best match its name, father and mother. Nothing is saved until staff confirm a match.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "imageBase64": {
+            "type": "string",
+            "minLength": 100,
+            "maxLength": 8000000
+          },
+          "mimeType": {
+            "type": "string",
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ]
+          }
+        },
+        "required": [
+          "imageBase64",
+          "mimeType"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "extracted": {
+            "type": "object",
+            "properties": {
+              "nameBn": {
+                "type": "string"
+              },
+              "nameEn": {
+                "type": "string"
+              },
+              "fatherName": {
+                "type": "string"
+              },
+              "motherName": {
+                "type": "string"
+              },
+              "birthDate": {
+                "type": "string"
+              },
+              "idNumber": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "nameBn",
+              "nameEn",
+              "fatherName",
+              "motherName",
+              "birthDate",
+              "idNumber"
+            ],
+            "additionalProperties": false
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "voterNo": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "fatherName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "motherName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "birthDate": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "ward": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9
+                },
+                "village": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "nidNo": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "nameMatches": {
+                  "type": "boolean"
+                },
+                "fatherMatches": {
+                  "type": "boolean"
+                },
+                "motherMatches": {
+                  "type": "boolean"
+                },
+                "birthDateMatches": {
+                  "type": "boolean"
+                },
+                "score": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "voterNo",
+                "name",
+                "fatherName",
+                "motherName",
+                "birthDate",
+                "ward",
+                "village",
+                "nidNo",
+                "nameMatches",
+                "fatherMatches",
+                "motherMatches",
+                "birthDateMatches",
+                "score"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "extracted",
+          "matches"
         ],
         "additionalProperties": false
       }
@@ -1270,6 +2256,18 @@
                     "string",
                     "null"
                   ]
+                },
+                "nidNo": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "nameEn": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               },
               "required": [
@@ -1303,6 +2301,290 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "name": "submitImport",
+      "method": "PATCH",
+      "path": "/api/public/imports/$id",
+      "file": "src/routes/api/public/imports.$id.ts",
+      "summary": "Apply the column mapping, check every row and its duplicates, and send the upload for admin approval.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "mapping": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "guardianName": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "nidNo": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "mobile": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "ward": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "village": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "cardNo": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "notes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "mapping"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "totalRows": {
+            "type": "number"
+          },
+          "validRows": {
+            "type": "number"
+          },
+          "duplicateRows": {
+            "type": "number"
+          },
+          "invalidRows": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "totalRows",
+          "validRows",
+          "duplicateRows",
+          "invalidRows"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "updateBeneficiary",
+      "method": "PATCH",
+      "path": "/api/public/beneficiaries/$id",
+      "file": "src/routes/api/public/beneficiaries.$id.ts",
+      "summary": "Edit a beneficiary. Refused with 409 when someone else changed the record since it was opened.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "guardianName": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nidNo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 30
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mobile": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 20
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ward": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "village": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cardNo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "name",
+          "ward",
+          "id",
+          "expectedVersion"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "program": {
+            "type": "string",
+            "enum": [
+              "old_age",
+              "widow",
+              "disability",
+              "family_card",
+              "tcb"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "guardianName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nidNo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mobile": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ward": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "village": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cardNo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "program",
+          "name",
+          "guardianName",
+          "nidNo",
+          "mobile",
+          "ward",
+          "village",
+          "cardNo",
+          "notes",
+          "version"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "sources": {
@@ -1310,13 +2592,20 @@
     "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
-    "src/lib/api-schemas/records.ts": "sha256:dabcca31e28c3cf2527f7d413ae0e25595270e0e253ad2f1497897acf2168da4",
+    "src/lib/api-schemas/records.ts": "sha256:aaa5dfd16175761fc6d5513d7153666e3fe415ca04391659aa9ea36921a51ab5",
+    "src/lib/import-plan.ts": "sha256:6eaca11b5eaf326d92ee07e98208bea5e0a346efd415eccc435fb2dcc1c7bd53",
     "src/lib/staff-access.ts": "sha256:d921b8243bfd059236b9fb959ca6618d14b652805103cf746860a74d8a06b36c",
+    "src/lib/staff-check.server.ts": "sha256:d51a02837ed96eda9552f7ffee979cb273f5735e1abb91b1c3b8b07b4a88d003",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/lib/tax.ts": "sha256:b528b33458caedaa8c8e1174acb0e8424bd5265ee8b61ef3c3fe22d4f28e1dbc",
+    "src/routes/api/public/beneficiaries.$id.ts": "sha256:70d49d559afce9c5e7c5848499a886b382aa5a77731251a6816a799da7cb7d0a",
+    "src/routes/api/public/beneficiaries.ts": "sha256:760974f5e907c4b6144ac44cfcf0f00a51c9d60d88d80a7b5e414d2d3aed0820",
     "src/routes/api/public/dashboard.ts": "sha256:24f4e9a7f1044a7d6f974fba4378d9c84f9199b7dea8ad87d733e6f83ea8b7a5",
     "src/routes/api/public/holdings.$id.ts": "sha256:6f999c1c93d18f4dd2ad4832ca85d154af0b6069c7a3ea32c6702fb4fd122dc3",
     "src/routes/api/public/holdings.ts": "sha256:0fd8a51141b2804b4e962c33638027af82d22631b4d33eecf9112a9405ee064a",
+    "src/routes/api/public/identity-scan.ts": "sha256:18986a9a53c983ab7f2b47e983b47e1afc1f76aaa1e892975649f691a8e5f346",
+    "src/routes/api/public/imports.$id.ts": "sha256:0b47021a559f72335bc55825c34e41f9b760497ccda0499f214220474fa2a4ff",
+    "src/routes/api/public/imports.ts": "sha256:8da6e705510e5a4b81067d8ddf4f38bb9c032086daeae134206d744861dd835c",
     "src/routes/api/public/staff-account.ts": "sha256:5395da8062730e90f9849625387eee5fa22c374d02330b7f75cbb32decc1ec1c",
     "src/routes/api/public/staff-approval.ts": "sha256:dde86bac9a8f4c73441adc7b27b2e16034c1a66b38aceb63fedcb61f9aeba5b5",
     "src/routes/api/public/staff-approvals.ts": "sha256:30c215a5c0ea5e3a516afe634cc4f79c3ad9b389f1abf0aeb70465c0a845cb76",
@@ -1324,7 +2613,7 @@
     "src/routes/api/public/tax-assessments.ts": "sha256:5caa3f9ba6b847de3ec53ec081e3fac95b1b66d2771280cffb3a3b02df69a295",
     "src/routes/api/public/tax-payments.ts": "sha256:6af9080dd496e9a46ee51f9829c2415045b1ddef12610de57c6d9e5feb7d07d9",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
-    "src/routes/api/public/voters.$id.ts": "sha256:4c4e4fca45546ef1d9279b25a587462643fab52b9b8d9a3a77cf3cfaef78d9d2",
-    "src/routes/api/public/voters.ts": "sha256:94c56a28b81c8576c9015cad7b0a62e109ef1695e2afee33dd81196fcd6fe7ae"
+    "src/routes/api/public/voters.$id.ts": "sha256:cf7f7abc3d63323e77b171ef25f7e3a490db819e9fae6eb4fefac5744b0b87be",
+    "src/routes/api/public/voters.ts": "sha256:3664e5caa34f936174707fd5e284ebd9a03974f838e7c171588ed63fa8709b43"
   }
 }

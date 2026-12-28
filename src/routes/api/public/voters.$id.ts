@@ -26,6 +26,8 @@ export const Route = createFileRoute("/api/public/voters/$id")({
           village: z.string().nullable(),
           postOffice: z.string().nullable(),
           postcode: z.string().nullable(),
+          nidNo: z.string().nullable().optional(),
+          nameEn: z.string().nullable().optional(),
           holdings: z.array(z.object({ id: z.uuid(), holdingNo: z.string() })),
         }),
         handler: async ({ input, supabase }) => {
@@ -33,7 +35,7 @@ export const Route = createFileRoute("/api/public/voters/$id")({
             supabase
               .from("voters")
               .select(
-                "id, voter_no, serial_no, name, father_name, mother_name, birth_date, gender, address, ward, area_code, village, post_office, postcode",
+                "id, voter_no, serial_no, name, father_name, mother_name, birth_date, gender, address, ward, area_code, village, post_office, postcode, nid_no, name_en",
               )
               .eq("id", input.id)
               .maybeSingle(),
@@ -58,6 +60,8 @@ export const Route = createFileRoute("/api/public/voters/$id")({
             village: voter.village,
             postOffice: voter.post_office,
             postcode: voter.postcode,
+            nidNo: voter.nid_no,
+            nameEn: voter.name_en,
             holdings: holdingsResult.data.map((holding) => ({ id: holding.id, holdingNo: holding.holding_no })),
           };
         },

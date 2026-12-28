@@ -45,6 +45,82 @@ export type Database = {
         }
         Relationships: []
       }
+      beneficiaries: {
+        Row: {
+          card_no: string | null
+          created_at: string
+          created_by: string | null
+          guardian_name: string | null
+          id: string
+          import_batch_id: string | null
+          mobile: string | null
+          name: string
+          nid_no: string | null
+          notes: string | null
+          program: string
+          updated_at: string
+          updated_by: string | null
+          version: number
+          village: string | null
+          voter_id: string | null
+          ward: number
+        }
+        ComputedFields: never
+        Insert: {
+          card_no?: string | null
+          created_at?: string
+          created_by?: string | null
+          guardian_name?: string | null
+          id?: string
+          import_batch_id?: string | null
+          mobile?: string | null
+          name: string
+          nid_no?: string | null
+          notes?: string | null
+          program: string
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+          village?: string | null
+          voter_id?: string | null
+          ward: number
+        }
+        Update: {
+          card_no?: string | null
+          created_at?: string
+          created_by?: string | null
+          guardian_name?: string | null
+          id?: string
+          import_batch_id?: string | null
+          mobile?: string | null
+          name?: string
+          nid_no?: string | null
+          notes?: string | null
+          program?: string
+          updated_at?: string
+          updated_by?: string | null
+          version?: number
+          village?: string | null
+          voter_id?: string | null
+          ward?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "beneficiaries_import_batch_id_fkey"
+            columns: ["import_batch_id"]
+            isOneToOne: false
+            referencedRelation: "import_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "beneficiaries_voter_id_fkey"
+            columns: ["voter_id"]
+            isOneToOne: false
+            referencedRelation: "voters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       holdings: {
         Row: {
           created_at: string
@@ -119,6 +195,73 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      import_batches: {
+        Row: {
+          created_at: string
+          created_by: string
+          default_ward: number | null
+          duplicate_rows: number
+          file_name: string
+          headers: NonNullable<Json>
+          id: string
+          inserted_rows: number | null
+          invalid_rows: number
+          issues: NonNullable<Json>
+          mapped_rows: NonNullable<Json>
+          mapping: Json | null
+          program: string
+          raw_rows: NonNullable<Json>
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          total_rows: number
+          valid_rows: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          default_ward?: number | null
+          duplicate_rows?: number
+          file_name: string
+          headers?: NonNullable<Json>
+          id?: string
+          inserted_rows?: number | null
+          invalid_rows?: number
+          issues?: NonNullable<Json>
+          mapped_rows?: NonNullable<Json>
+          mapping?: Json | null
+          program: string
+          raw_rows?: NonNullable<Json>
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          total_rows?: number
+          valid_rows?: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          default_ward?: number | null
+          duplicate_rows?: number
+          file_name?: string
+          headers?: NonNullable<Json>
+          id?: string
+          inserted_rows?: number | null
+          invalid_rows?: number
+          issues?: NonNullable<Json>
+          mapped_rows?: NonNullable<Json>
+          mapping?: Json | null
+          program?: string
+          raw_rows?: NonNullable<Json>
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          total_rows?: number
+          valid_rows?: number
+        }
+        Relationships: []
       }
       profiles: {
         Row: {
@@ -314,8 +457,12 @@ export type Database = {
           father_name: string | null
           gender: string | null
           id: string
+          identity_confirmed_at: string | null
+          identity_confirmed_by: string | null
           mother_name: string | null
           name: string
+          name_en: string | null
+          nid_no: string | null
           post_office: string | null
           postcode: string | null
           serial_no: number | null
@@ -336,8 +483,12 @@ export type Database = {
           father_name?: string | null
           gender?: string | null
           id?: string
+          identity_confirmed_at?: string | null
+          identity_confirmed_by?: string | null
           mother_name?: string | null
           name: string
+          name_en?: string | null
+          nid_no?: string | null
           post_office?: string | null
           postcode?: string | null
           serial_no?: number | null
@@ -357,8 +508,12 @@ export type Database = {
           father_name?: string | null
           gender?: string | null
           id?: string
+          identity_confirmed_at?: string | null
+          identity_confirmed_by?: string | null
           mother_name?: string | null
           name?: string
+          name_en?: string | null
+          nid_no?: string | null
           post_office?: string | null
           postcode?: string | null
           serial_no?: number | null
@@ -400,6 +555,32 @@ export type Database = {
       }
     }
     Functions: {
+      approve_import_batch: { Args: { _batch_id: string }; Returns: number }
+      match_voters: {
+        Args: {
+          _birth_date: string
+          _father: string
+          _mother: string
+          _name: string
+          _nid: string
+        }
+        Returns: {
+          birth_date: string
+          birth_date_matches: boolean
+          father_name: string
+          father_score: number
+          id: string
+          mother_name: string
+          mother_score: number
+          name: string
+          name_score: number
+          nid_no: string
+          score: number
+          village: string
+          voter_no: string
+          ward: number
+        }[]
+      }
       search_holdings: {
         Args: { _limit: number; _offset: number; _q: string; _ward: number }
         Returns: {
@@ -425,6 +606,8 @@ export type Database = {
           id: string
           mother_name: string
           name: string
+          name_en: string
+          nid_no: string
           serial_no: number
           village: string
           voter_no: string

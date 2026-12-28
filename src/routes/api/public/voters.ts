@@ -44,6 +44,8 @@ export const Route = createFileRoute("/api/public/voters")({
               village: row.village,
               holdingId: row.holding_id,
               holdingNo: row.holding_no,
+              nidNo: row.nid_no,
+              nameEn: row.name_en,
             })),
             nextOffset: data.length === PAGE_SIZE ? offset + data.length : null,
           };

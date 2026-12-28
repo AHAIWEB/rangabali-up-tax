@@ -13,6 +13,8 @@ export interface StaffPermissions {
   canEnterRecords: boolean;
   /** Super Admin, Admin and Accountant record payments. */
   canCollect: boolean;
+  /** Super Admin and Admin delete records and approve uploads. */
+  canAdmin: boolean;
 }
 
 const has = (roles: readonly Role[], allowed: readonly Role[]) => roles.some((role) => allowed.includes(role));
@@ -55,5 +57,6 @@ export function useStaffPermissions(): StaffPermissions {
     approved,
     canEnterRecords: approved && has(roles, ["super_admin", "admin", "data_entry_operator"]),
     canCollect: approved && has(roles, ["super_admin", "admin", "accountant"]),
+    canAdmin: approved && has(roles, ["super_admin", "admin"]),
   };
 }

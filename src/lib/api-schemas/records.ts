@@ -30,6 +30,8 @@ export const VoterSummary = z.object({
   village: z.string().nullable(),
   holdingId: z.uuid().nullable(),
   holdingNo: z.string().nullable(),
+  nidNo: z.string().nullable().optional(),
+  nameEn: z.string().nullable().optional(),
 });
 
 export const HoldingSummary = z.object({
@@ -120,4 +122,66 @@ export const Payment = z.object({
   paidOn: DateOnly,
   method: PaymentMethod,
   receiptNo: z.string(),
+});
+
+export const Program = z.enum(["old_age", "widow", "disability", "family_card", "tcb"]);
+
+export const Beneficiary = z.object({
+  id: z.uuid(),
+  program: Program,
+  name: z.string(),
+  guardianName: z.string().nullable(),
+  nidNo: z.string().nullable(),
+  mobile: z.string().nullable(),
+  ward: Ward,
+  village: z.string().nullable(),
+  cardNo: z.string().nullable(),
+  notes: z.string().nullable(),
+  version: z.number(),
+});
+
+export const BENEFICIARY_COLUMNS = "id, program, name, guardian_name, nid_no, mobile, ward, village, card_no, notes, version";
+
+export interface BeneficiaryRow {
+  id: string;
+  program: string;
+  name: string;
+  guardian_name: string | null;
+  nid_no: string | null;
+  mobile: string | null;
+  ward: number;
+  village: string | null;
+  card_no: string | null;
+  notes: string | null;
+  version: number;
+}
+
+export function toBeneficiary(row: BeneficiaryRow): z.infer<typeof Beneficiary> {
+  return {
+    id: row.id,
+    program: Program.parse(row.program),
+    name: row.name,
+    guardianName: row.guardian_name,
+    nidNo: row.nid_no,
+    mobile: row.mobile,
+    ward: row.ward,
+    village: row.village,
+    cardNo: row.card_no,
+    notes: row.notes,
+    version: row.version,
+  };
+}
+
+export const ImportStatus = z.enum(["draft", "pending", "approved", "rejected"]);
+export const ImportSummary = z.object({
+  id: z.uuid(),
+  program: Program,
+  fileName: z.string(),
+  status: ImportStatus,
+  totalRows: z.number(),
+  validRows: z.number(),
+  duplicateRows: z.number(),
+  invalidRows: z.number(),
+  insertedRows: z.number().nullable(),
+  createdAt: z.iso.datetime({ offset: true }),
 });
