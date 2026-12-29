@@ -83,6 +83,13 @@ export default function VotersScreen() {
               autoCorrect={false}
             />
             <WardFilter value={ward} onChange={setWard} />
+            <Pressable
+              accessibilityRole="button"
+              className="min-h-[48px] items-center justify-center rounded-control bg-secondary active:opacity-80"
+              onPress={() => router.push("/scan")}
+            >
+              <Text className="font-semibold text-secondary-foreground">NID স্ক্যান করে ভোটার খুঁজুন</Text>
+            </Pressable>
             {failed ? <LoadFailed message="ভোটার তালিকা আনা যায়নি।" onRetry={() => void load(query, ward, 0)} /> : null}
             {loading ? <ListSkeleton /> : null}
           </View>
@@ -99,6 +106,7 @@ export default function VotersScreen() {
               <Text className="text-sm text-muted-foreground">
                 ভোটার নং {bn(item.voterNo)}, ওয়ার্ড {bn(item.ward)}
               </Text>
+              {item.nidNo ? <Text className="text-sm text-muted-foreground">NID {bn(item.nidNo)}</Text> : null}
               {item.holdingNo ? (
                 <Text className="mt-inline text-sm font-semibold text-primary">হোল্ডিং নং {bn(item.holdingNo)}</Text>
               ) : null}

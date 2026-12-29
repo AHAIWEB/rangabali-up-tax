@@ -13,6 +13,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { deleteMyStaffAccount, getMyStaffAccess, type GetMyStaffAccessOutput } from "@/lib/api.gen";
+import { AccountHelp } from "@/components/account-help";
 import { StaffHome } from "@/components/staff-home";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
@@ -453,6 +454,7 @@ export default function StaffAccessScreen() {
               {isCreatingAccount ? "আগে থেকেই অ্যাকাউন্ট আছে? সাইন ইন" : "কর্মী অ্যাকাউন্টের আবেদন করুন"}
             </Text>
           </Pressable>
+          {isCreatingAccount ? null : <AccountHelp email={email} />}
         </View>
 
         <View className="mt-10 border-t border-border pt-5">

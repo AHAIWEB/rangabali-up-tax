@@ -70,6 +70,21 @@ export function StaffHome() {
           detail={summary ? `${bn(summary.holdingCount.toLocaleString("en-US"))} টি হোল্ডিং` : "কর নির্ধারণ ও আদায়"}
           onPress={() => router.push("/holdings")}
         />
+        <ModuleRow
+          title="সুবিধাভোগী তালিকা"
+          detail="বয়স্ক, বিধবা ও প্রতিবন্ধী ভাতা, ফ্যামিলি কার্ড, টিসিবি"
+          onPress={() => router.push("/beneficiaries")}
+        />
+        <ModuleRow
+          title="NID স্ক্যান"
+          detail="কার্ডের ছবি থেকে ভোটার মেলান"
+          onPress={() => router.push("/scan")}
+        />
+        <ModuleRow
+          title="আপলোড অনুমোদন"
+          detail="জমা হওয়া শিট দেখুন ও অনুমোদন দিন"
+          onPress={() => router.push("/imports")}
+        />
       </View>
     </View>
   );

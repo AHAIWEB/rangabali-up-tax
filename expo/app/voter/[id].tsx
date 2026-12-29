@@ -43,6 +43,8 @@ export default function VoterScreen() {
         {!voter && !failed ? <ListSkeleton /> : null}
         {voter ? (
           <View>
+            <Field label="NID নম্বর" value={voter.nidNo ? bn(voter.nidNo) : "এখনো যুক্ত হয়নি"} />
+            {voter.nameEn ? <Field label="ইংরেজি নাম" value={voter.nameEn} /> : null}
             <Field label="পিতা" value={voter.fatherName} />
             <Field label="মাতা" value={voter.motherName} />
             <Field label="জন্ম তারিখ" value={dateBn(voter.birthDate)} />
