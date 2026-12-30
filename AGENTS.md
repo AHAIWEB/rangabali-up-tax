@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+- AI calls (card reading) go through `@lovable.dev/ai-gateway` inside `/api/public` handlers, gated by `requireStaffRole`; why: the key bills the workspace and must never be reachable by unapproved callers.
+- Sheet parsing and import rules live in `src/lib/import-plan.ts` (pure, tested); routes only read files and persist; why: one place for mapping/duplicate rules.

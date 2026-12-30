@@ -7,8 +7,12 @@
 - [x] Voters loaded from RANGABALI.zip (27,389, wards 1-9); voter search, holdings linked to voters, yearly tax assessment, payments with receipt numbers, home summary.
 - [ ] Signed-in check of the voter/holding/tax screens (blocked until the Super Admin email is verified).
 - [ ] Edit/delete of holdings, assessments and payments by Super Admin; printable/shareable receipt.
-- [ ] NID / voter / birth-registration OCR: match name, father, mother to a voter; save English name, NID number and cropped photo; one-tap fill of the holding form.
-- [ ] Beneficiary lists (old-age/widow/disability allowance, Family Card, TCB): upload CSV/XLSX/JSON/DOCX/PDF, search, edit, delete.
+- [x] NID / voter slip / birth-registration scan with AI: reads the card, lists best-matching voters (name, father, mother, birth date), staff confirm, NID number and English name saved; shown in voter search; one tap into the holding form.
+- [ ] Cropped NID photo saved on the voter (needs private photo storage).
+- [x] Beneficiary lists (old-age, widow, disability, Family Card, TCB): search, add, edit, delete; Excel/CSV/JSON upload with column mapping, duplicate review and admin approval.
+- [ ] Uploads from DOCX, PDF and SQLite; exports; automatic backup before an upload is approved, with restore.
+- [x] Sign-in help: resend verification email, password reset by email.
+- [ ] Signed-in check of beneficiary, upload, approval and scan screens (blocked until the Super Admin email is verified).
 - [ ] Staff management for Super Admin: activate/deactivate, change role; add roles Chairman, Administrative Officer, Accounts Assistant, UP Member, Village Police.
 - [ ] Build trade licenses, certificates, birth-registration accounts, village/ward records, and local official records.
 - [ ] Build income, expenses, office balance, and financial reports.
