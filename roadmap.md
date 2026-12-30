@@ -10,7 +10,8 @@
 - [x] NID / voter slip / birth-registration scan with AI: reads the card, lists best-matching voters (name, father, mother, birth date), staff confirm, NID number and English name saved; shown in voter search; one tap into the holding form.
 - [ ] Cropped NID photo saved on the voter (needs private photo storage).
 - [x] Beneficiary lists (old-age, widow, disability, Family Card, TCB): search, add, edit, delete; Excel/CSV/JSON upload with column mapping, duplicate review and admin approval.
-- [ ] Uploads from DOCX, PDF and SQLite; exports; automatic backup before an upload is approved, with restore.
+- [x] Automatic backup of a list before an upload is approved.
+- [ ] Uploads from DOCX, PDF and SQLite; exports; restoring a backup from the app.
 - [x] Sign-in help: resend verification email, password reset by email.
 - [ ] Signed-in check of beneficiary, upload, approval and scan screens (blocked until the Super Admin email is verified).
 - [ ] Staff management for Super Admin: activate/deactivate, change role; add roles Chairman, Administrative Officer, Accounts Assistant, UP Member, Village Police.

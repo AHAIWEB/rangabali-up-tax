@@ -294,6 +294,48 @@ export type Database = {
         }
         Relationships: []
       }
+      record_backups: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          import_batch_id: string | null
+          program: string
+          reason: string
+          row_count: number
+          rows: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          import_batch_id?: string | null
+          program: string
+          reason: string
+          row_count: number
+          rows: NonNullable<Json>
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          import_batch_id?: string | null
+          program?: string
+          reason?: string
+          row_count?: number
+          rows?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "record_backups_import_batch_id_fkey"
+            columns: ["import_batch_id"]
+            isOneToOne: false
+            referencedRelation: "import_batches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tax_assessments: {
         Row: {
           assessed_tax: number
